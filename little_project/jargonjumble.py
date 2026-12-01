@@ -26,18 +26,29 @@ word_bank = [
     ("server", "I'm getting a 500 error, which means the ____ is down again."),
     ("prototype", "It's just an early ____, so please ignore that clicking anywhere crashes it."),
 ]
+ROUNDS = 5
 
-word, hint = random.choice(word_bank)
-letters = list(word)
-random.shuffle(letters)
-guess = input("Guess the word (or type 'hint'/skip' to get a hint or skip the chance)").strip().lower()
-if guess == "hint":
-    print(f"hint: {hint}")
-    guess = input("your guess (or 'skip'):").strip().lower()
+while no_of_guess <=ROUNDS:
+    no_of_guess = 1
+    word, hint = random.choice(word_bank)
+    letters = list(word)
+    random.shuffle(letters)
     
-if guess == "skip":
-    print(f"Skipped! The word is: '{word}'.")
-elif guess == word:
-    print(f"CORRECT!:{word}")
-else:
-    print(f"sorry wrong answer❌ correct is :'{word}'")
+    scrambled_word = "".join(letters).upper()
+    print(f"Round {no_of_guess}")
+    print(f"Scrambled: {scrambled_word}")
+    guess = input("Guess the word (or type 'hint'/skip' to get a hint or skip the chance)").strip().lower()
+
+    if guess == "hint":
+        print()
+        print(f"hint: {hint}")
+        print()
+        guess = input("your guess (or 'skip'):").strip().lower()
+        
+    if guess == "skip":
+        print(f"Skipped! The word is: '{word}'.")
+    elif guess == word:
+        print(f"CORRECT!:{word}")
+    else:
+        print(f"sorry wrong answer❌ correct is :'{word}'")
+no_of_guess+=1
