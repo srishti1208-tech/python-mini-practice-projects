@@ -27,9 +27,9 @@ word_bank = [
     ("prototype", "It's just an early ____, so please ignore that clicking anywhere crashes it."),
 ]
 ROUNDS = 5
-
+no_of_guess = 1
 while no_of_guess <=ROUNDS:
-    no_of_guess = 1
+    
     word, hint = random.choice(word_bank)
     letters = list(word)
     random.shuffle(letters)
@@ -44,8 +44,11 @@ while no_of_guess <=ROUNDS:
         print(f"hint: {hint}")
         print()
         guess = input("your guess (or 'skip'):").strip().lower()
+    if guess == "quit":
+        print("thanks for playing")
+        break
         
-    if guess == "skip":
+    elif guess == "skip":
         print(f"Skipped! The word is: '{word}'.")
     elif guess == word:
         print(f"CORRECT!:{word}")
