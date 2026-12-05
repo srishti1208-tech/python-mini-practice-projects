@@ -28,9 +28,13 @@ word_bank = [
 ]
 ROUNDS = 5
 no_of_guess = 1
+used_words = []
 while no_of_guess <=ROUNDS:
-    
+    #here the repeat happens
     word, hint = random.choice(word_bank)
+    while (word,hint) in used_words:
+        word, hint = random.choice(word_bank)
+    used_words.append((word, hint))
     letters = list(word)
     random.shuffle(letters)
     
