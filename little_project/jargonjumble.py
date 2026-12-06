@@ -26,10 +26,11 @@ word_bank = [
     ("server", "I'm getting a 500 error, which means the ____ is down again."),
     ("prototype", "It's just an early ____, so please ignore that clicking anywhere crashes it."),
 ]
-ROUNDS = 5
+
 no_of_guess = 1
 used_words = []
-while no_of_guess <=ROUNDS:
+marks = 0
+while no_of_guess <=5:
     #here the repeat happens
     word, hint = random.choice(word_bank)
     while (word,hint) in used_words:
@@ -48,14 +49,30 @@ while no_of_guess <=ROUNDS:
         print(f"hint: {hint}")
         print()
         guess = input("your guess (or 'skip'):").strip().lower()
+
     if guess == "quit":
         print("thanks for playing")
         break
-        
     elif guess == "skip":
         print(f"Skipped! The word is: '{word}'.")
     elif guess == word:
         print(f"CORRECT!:{word}")
+        marks+=1
+        print(f"your score is{marks}")
     else:
         print(f"sorry wrong answer❌ correct is :'{word}'")
-no_of_guess+=1
+    no_of_guess+=1
+print()
+print(f"final score: {marks}/{5}")
+print()
+if marks == 5:
+    print("INCREDIBLE!!! 🥳🤯....")
+elif marks == 4:
+    print("NEAR PERRRRFECTION!!!!😮‍💨😏....")
+elif marks == 3:
+    print("Not BAD 🫠😶....")
+elif marks == 2:
+    print("huhhh!!! that's lowww!!🥲....")
+else:
+    print("you failed!!😓.....")
+  
