@@ -2,11 +2,29 @@ queue = [("srishti ", "riya "), ("hena " ,"priya ")]
 
 def showqueue(queue):
     """Print everyone in the queue"""
-    print("[the queue goes here]")
+    print(f"[the queue goes here] {queue}")
 
+# def add_participation():
+#     print("Enter thr participant which you want to add")
+#     participant=input("> ")
+#     queue.append(participant)
+def add_participation(queue):
+    """Ask for the participant to be added"""
+    print("[add a singer to the queue]")
 
+def remove_participation(queue):
+    """Remove any singer"""
+    print("[Remove any singer]")
 
-
+# def remove_participation():
+#     print("Remove any participant you want to remove")
+#     item = input("> ").strip()
+#     if item in queue:
+#         queue.remove(item)
+#         print(f"Removed: {item}")
+#     else:
+#         print("Participant not found in queue.")
+   
 
 def run_app(queue):
     print("="* 40 )
@@ -18,10 +36,19 @@ def run_app(queue):
     while is_running:
         showqueue(queue)
         print()
-        command = input("Do you wnat to quit or add or remove ???")
+        print("Do you wnat to quit or add or remove ???")
+        command = input("> ")
+        
+        
         if command == "quit":
             is_running = False
             print("BYEEEE!!!!")
+        elif command == "add":
+            add_participation(queue)
+        elif command == "remove":
+            remove_participation(queue)
+        else:
+            print("didn't got the right command")
 
 run_app(queue)
             
