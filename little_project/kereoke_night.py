@@ -2,7 +2,14 @@ queue = [("srishti ", "riya "), ("hena " ,"priya ")]
 
 def showqueue(queue):
     """Print everyone in the queue"""
-    print(f"[the queue goes here] {queue}")
+    print()
+    print(f"Current queue: ")
+    print()
+    for singer in queue:
+        name, song = singer
+        print(f"{name} - {song}")
+    print()
+    print("Do you wnat to quit or add or remove ???")
 
 # def add_participation():
 #     print("Enter thr participant which you want to add")
@@ -35,8 +42,7 @@ def run_app(queue):
 
     while is_running:
         showqueue(queue)
-        print()
-        print("Do you wnat to quit or add or remove ???")
+        
         command = input("> ")
         
         
