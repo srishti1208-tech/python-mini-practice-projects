@@ -11,13 +11,24 @@ def showqueue(queue):
     print()
     print("Do you wnat to quit or add or remove ???")
 
+def prompt_for_singer():
+    name = input("Name: ").strip().title()
+    song = input("Song: ").strip().title()
+    return name, song
+
+
+
 # def add_participation():
 #     print("Enter thr participant which you want to add")
 #     participant=input("> ")
 #     queue.append(participant)
 def add_participation(queue):
     """Ask for the participant to be added"""
-    print("[add a singer to the queue]")
+    name, song = prompt_for_singer()
+    print(name, song)
+    queue.append((name, song))
+    print(f"Added {name} to the queue")
+   
 
 def remove_participation(queue):
     """Remove any singer"""
