@@ -1,4 +1,4 @@
-queue = [("srishti ", "riya "), ("hena " ,"priya ")]
+queue = [("srishti", "o re pya "), ("hena" ,"bin tere")]
 
 def showqueue(queue):
     """Print everyone in the queue"""
@@ -30,9 +30,20 @@ def add_participation(queue):
     print(f"Added {name} to the queue")
    
 
+
 def remove_participation(queue):
     """Remove any singer"""
-    print("[Remove any singer]")
+    name = input("Who do you want to remove? ").strip()
+    print()
+    for singer in queue:
+        if singer[0] == name:
+            queue.remove(singer)
+            print(f"Removed {name} from the queue.")
+        else:
+            print("not found!!!")
+           
+     
+    
 
 # def remove_participation():
 #     print("Remove any participant you want to remove")
@@ -65,7 +76,7 @@ def run_app(queue):
         elif command == "remove":
             remove_participation(queue)
         else:
-            print("didn't got the right command")
+            print("didn't got the right command") 
 
 run_app(queue)
             
