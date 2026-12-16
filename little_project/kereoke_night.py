@@ -5,9 +5,9 @@ def showqueue(queue):
     print()
     print(f"Current queue: ")
     print()
-    for singer in queue:
+    for i,singer in enumerate(queue):
         name, song = singer
-        print(f"{name} - {song}")
+        print(f"{i+1}) {name} - {song}")
     print()
     print("Do you wnat to quit or add or remove ???")
 
@@ -29,6 +29,9 @@ def add_participation(queue):
     queue.append((name, song))
     print(f"Added {name} to the queue")
    
+def next_singer(queue):
+    name, song = queue.pop(0)
+    print(f"NEXT UP: {name} - {song}")
 
 
 def remove_participation(queue):
@@ -73,6 +76,9 @@ def run_app(queue):
             print("BYEEEE!!!!")
         elif command == "add":
             add_participation(queue)
+        elif command == "next":
+            next_singer(queue)
+
         elif command == "remove":
             remove_participation(queue)
         else:
