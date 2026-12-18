@@ -33,6 +33,15 @@ def next_singer(queue):
     name, song = queue.pop(0)
     print(f"NEXT UP: {name} - {song}")
 
+def move_to_top(queue):
+    name, song = queue.pop(0)
+    print()
+    position = int(input("Which position do you want to move to the top? "))
+    queue.pop(position - 1)
+    queue.insert(0,  (name, song))
+    
+    print(f"Moved {name} to the top of the queue!")
+
 
 def remove_participation(queue):
     """Remove any singer"""
@@ -78,7 +87,8 @@ def run_app(queue):
             add_participation(queue)
         elif command == "next":
             next_singer(queue)
-
+        elif command == "top":
+            move_to_top(queue)
         elif command == "remove":
             remove_participation(queue)
         else:
